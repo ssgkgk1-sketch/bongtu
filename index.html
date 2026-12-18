@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bongtu · 봉투</title>
+<meta name="description" content="Private gift money on Telegram. Seal an AnomaPay shielded payment on BNB Chain in an envelope — your wallet stays out of it.">
+<meta name="theme-color" content="#b3122b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bongtu · 봉투 — send the gift, not your wallet">
+<meta property="og:description" content="Private gift money (세뱃돈 · 축의금) on Telegram, powered by AnomaPay shielded payments on BNB Chain.">
+<meta property="og:image" content="https://ssgkgk1-sketch.github.io/bongtu/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./" data-go="home"><span class="logo" aria-hidden="true"><span>봉</span></span><b>Bongtu</b><small data-i18n="tagline"></small></a>
+  <button id="langBtn" class="chip" type="button" aria-label="Language">EN</button>
+</header>
+
+<main id="app">
+  <!-- 홈 -->
+  <section id="view-home" class="view">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="eyebrow"></p>
+        <h1 data-i18n="homeTitle"></h1>
+        <p class="lead" data-i18n="homeLead"></p>
+        <div class="actions">
+          <button class="btn primary" data-go="create" type="button" data-i18n="ctaCreate"></button>
+          <button class="btn ghost" data-go="list" type="button" data-i18n="ctaList"></button>
+        </div>
+      </div>
+      <div class="hero-art" id="heroArt" aria-hidden="true"></div>
+    </div>
+
+    <h2 class="sec" data-i18n="howTitle"></h2>
+    <ol class="how">
+      <li><span class="n">1</span><b data-i18n="how1t"></b><p data-i18n="how1"></p></li>
+      <li><span class="n">2</span><b data-i18n="how2t"></b><p data-i18n="how2"></p></li>
+      <li><span class="n">3</span><b data-i18n="how3t"></b><p data-i18n="how3"></p></li>
+    </ol>
+
+    <div class="compare" id="compareHome"></div>
+  </section>
+
+  <!-- 만들기 -->
+  <section id="view-create" class="view" hidden>
+    <h2 data-i18n="createTitle"></h2>
+    <div class="create">
+      <form id="createForm" autocomplete="off" novalidate>
+        <fieldset>
+          <legend><span class="n">1</span><span data-i18n="s1Title"></span></legend>
+          <ol class="guide">
+            <li data-i18n="g1"></li>
+            <li data-i18n="g2"></li>
+            <li data-i18n="g3"></li>
+          </ol>
+          <a class="btn soft" href="https://anomapay.app/enter" target="_blank" rel="noopener" data-i18n="openAnoma"></a>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="n">2</span><span data-i18n="s2Title"></span></legend>
+          <label for="fLink" class="sr" data-i18n="fLink"></label>
+          <input id="fLink" type="url" inputmode="url" placeholder="https://anomapay.app/claim/..." spellcheck="false">
+          <p class="hint" data-i18n="hLink"></p>
+          <p class="error" id="linkErr" role="alert" hidden></p>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="n">3</span><span data-i18n="s3Title"></span></legend>
+          <div class="designs" id="designPick" role="radiogroup"></div>
+
+          <div class="grid2">
+            <div>
+              <label for="fAmount" data-i18n="fAmount"></label>
+              <div class="row">
+                <input id="fAmount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="10">
+                <select id="fToken" aria-label="Token"><option>USDT</option><option>USDC</option></select>
+              </div>
+            </div>
+            <div>
+              <label for="fFrom" data-i18n="fFrom"></label>
+              <input id="fFrom" maxlength="24" data-i18n-ph="phFrom">
+            </div>
+          </div>
+          <p class="hint" data-i18n="hAmount"></p>
+
+          <label for="fMsg" data-i18n="fMsg"></label>
+          <textarea id="fMsg" maxlength="140" rows="3" data-i18n-ph="phMsg"></textarea>
+          <p class="hint right"><span id="msgCount">0</span>/140</p>
+        </fieldset>
+
+        <div class="actions">
+          <button class="btn primary" type="submit" data-i18n="makeBtn"></button>
+          <button class="btn ghost" type="button" data-go="home" data-i18n="back"></button>
+        </div>
+      </form>
+
+      <aside class="preview" aria-label="Preview">
+        <p class="eyebrow" data-i18n="preview"></p>
+        <div id="livePreview" class="stage"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 완성 -->
+  <section id="view-made" class="view center" hidden>
+    <p class="eyebrow" data-i18n="madeEyebrow"></p>
+    <h2 data-i18n="madeTitle"></h2>
+    <div id="madePreview" class="stage"></div>
+    <div class="actions center">
+      <button class="btn primary" id="shareBtn" type="button" data-i18n="share"></button>
+      <button class="btn ghost" id="copyBtn" type="button" data-i18n="copy"></button>
+      <button class="btn ghost" id="qrBtn" type="button" data-i18n="qr"></button>
+    </div>
+    <p class="hint" id="copied" role="status" hidden data-i18n="copied"></p>
+    <div id="qrBox" class="qr" hidden></div>
+    <p class="warn" data-i18n="madeWarn"></p>
+    <button class="btn ghost wide" data-go="home" type="button" data-i18n="home"></button>
+  </section>
+
+  <!-- 열기 (받는 사람) -->
+  <section id="view-open" class="view center" hidden>
+    <p class="eyebrow" id="oEyebrow"></p>
+    <div id="openStage" class="stage big"></div>
+    <p class="tap" id="tapHint" data-i18n="tapOpen"></p>
+    <div id="opened" hidden>
+      <a id="claimBtn" class="btn primary big" target="_blank" rel="noopener noreferrer" data-i18n="claim"></a>
+      <ol class="next">
+        <li data-i18n="next1"></li>
+        <li data-i18n="next2"></li>
+        <li data-i18n="next3"></li>
+      </ol>
+      <div class="compare" id="compareOpen"></div>
+      <button class="btn ghost wide" data-go="create" type="button" data-i18n="sendYourOwn"></button>
+    </div>
+  </section>
+
+  <!-- 목록 -->
+  <section id="view-list" class="view" hidden>
+    <h2 data-i18n="listTitle"></h2>
+    <p class="hint" data-i18n="listHint"></p>
+    <ul id="list" class="list"></ul>
+    <div class="actions">
+      <button class="btn ghost" id="clearList" type="button" data-i18n="clear"></button>
+      <button class="btn ghost" data-go="home" type="button" data-i18n="home"></button>
+    </div>
+  </section>
+
+  <!-- 잘못된 봉투 -->
+  <section id="view-bad" class="view center" hidden>
+    <h2 data-i18n="badTitle"></h2>
+    <p data-i18n="badBody"></p>
+    <button class="btn ghost wide" data-go="home" type="button" data-i18n="home"></button>
+  </section>
+</main>
+
+<footer class="foot">
+  <p data-i18n="foot"></p>
+  <p data-i18n="foot2"></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
