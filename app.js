@@ -15,7 +15,7 @@
       eyebrow: "Private gifting · AnomaPay on BNB Chain",
       homeTitle: "Send the gift,\nnot your wallet.",
       homeLead: "Gift crypto the usual way and the recipient learns your address — and with it your whole balance and history. Bongtu seals an AnomaPay shielded payment in an envelope, so only the gift and your words arrive.",
-      ctaCreate: "Make an envelope", ctaList: "My envelopes",
+      ctaCreate: "Make an envelope", ctaList: "My envelopes", ctaTg: "Open in Telegram",
       howTitle: "How it works",
       how1t: "Make a payment link", how1: "In AnomaPay, send USDT on BNB Chain as a payment link. Funds move into the shielded pool.",
       how2t: "Seal it in an envelope", how2: "Pick a design, write a message. Everything stays inside the link — Bongtu has no server.",
@@ -68,7 +68,7 @@
       eyebrow: "비공개 선물 · BNB 체인의 AnomaPay",
       homeTitle: "지갑은 숨기고,\n마음만 보내세요.",
       homeLead: "코인으로 세뱃돈을 보내면 받는 사람이 내 지갑 주소로 전 재산과 거래 내역을 볼 수 있어요. 봉투는 AnomaPay 숨김 송금을 봉투에 담아, 금액과 마음만 전합니다.",
-      ctaCreate: "봉투 만들기", ctaList: "내 봉투",
+      ctaCreate: "봉투 만들기", ctaList: "내 봉투", ctaTg: "텔레그램에서 열기",
       howTitle: "이렇게 보내요",
       how1t: "결제 링크 만들기", how1: "AnomaPay에서 BNB 체인 USDT를 결제 링크로 보냅니다. 돈은 숨김 풀로 들어가요.",
       how2t: "봉투에 담기", how2: "디자인을 고르고 마음을 적어요. 모든 내용은 링크 안에만 있고, 봉투에는 서버가 없어요.",
@@ -368,6 +368,7 @@
   if (tg && tg.BackButton) tg.BackButton.onClick(() => show("home"));
   window.addEventListener("hashchange", route);
 
+  if (tg) { const a = document.getElementById("tgLink"); if (a) a.hidden = true; }
   applyText();
   route();
 })();

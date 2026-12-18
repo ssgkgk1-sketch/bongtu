@@ -5,6 +5,7 @@
 Private gift money (세뱃돈 · 축의금 · red envelopes) on Telegram, powered by **AnomaPay shielded payments on BNB Chain**.
 
 - **Live demo:** https://ssgkgk1-sketch.github.io/bongtu/
+- **Telegram bot / Mini App:** https://t.me/bongtu_envelope_bot
 - **Works as:** a normal web page and a Telegram Mini App
 - **Status:** working end to end on BNB Chain mainnet (see [Proof](#proof-real-mainnet-run))
 
